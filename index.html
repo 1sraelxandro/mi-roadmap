@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mi roadmap personal de aprendizaje: HTML, CSS, JS moderno, Git y Node.js">
+<title>Roadmap · Israel M.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* === RESET === */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background: var(--bg);
+    transition: background 0.4s ease, color 0.4s ease;
+    min-height: 100vh;
+    padding: 24px 16px 80px;
+  }
+
+  /* === TEMA BOSQUE (default) === */
+  :root, [data-theme="bosque"] {
+    --bg: linear-gradient(135deg, #F7F3E7 0%, #E7E5C9 50%, #D6D3B0 100%);
+    --bg-solid: #F7F3E7;
+    --surface: #FFFFFF;
+    --surface-2: #E7E5C9;
+    --surface-accent: #D4C29A;
+    --text-primary: #1A2E05;
+    --text-secondary: #57534E;
+    --text-tertiary: #78716C;
+    --border: rgba(26,46,5,0.12);
+    --border-strong: rgba(26,46,5,0.25);
+    --action: #4D7C0F;
+    --action-hover: #65A30D;
+    --action-text: #FFFFFF;
+    --accent-warm: #CA8A04;
+    --accent-deep: #A16207;
+    --done-bg: #BEF264;
+    --done-text: #1A2E05;
+    --active-bg: #FDE68A;
+    --active-text: #713F12;
+    --shadow-sm: 0 1px 2px rgba(26,46,5,0.06);
+    --shadow-md: 0 4px 12px rgba(26,46,5,0.08);
+    --shadow-lg: 0 12px 32px rgba(26,46,5,0.12);
+  }
+
+  /* === TEMA HUERTO === */
+  [data-theme="huerto"] {
+    --bg: linear-gradient(135deg, #0F3B3A 0%, #0A2929 50%, #071F1F 100%);
+    --bg-solid: #0F3B3A;
+    --surface: #164E4C;
+    --surface-2: #1E4E4C;
+    --surface-accent: #F97316;
+    --text-primary: #F0FDFA;
+    --text-secondary: #5EEAD4;
+    --text-tertiary: #99F6E4;
+    --border: rgba(94,234,212,0.18);
+    --border-strong: rgba(94,234,212,0.35);
+    --action: #F97316;
+    --action-hover: #FB923C;
+    --action-text: #431407;
+    --accent-warm: #FACC15;
+    --accent-deep: #14B8A6;
+    --done-bg: #14B8A6;
+    --done-text: #042F2E;
+    --active-bg: #F97316;
+    --active-text: #431407;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.5);
+  }
+
+  /* === TEMA PIZARRA === */
+  [data-theme="pizarra"] {
+    --bg: linear-gradient(135deg, #18181B 0%, #27272A 50%, #3F3F46 100%);
+    --bg-solid: #18181B;
+    --surface: #27272A;
+    --surface-2: #52525B;
+    --surface-accent: #C2410C;
+    --text-primary: #FAFAFA;
+    --text-secondary: #D4D4D8;
+    --text-tertiary: #A1A1AA;
+    --border: rgba(250,250,250,0.1);
+    --border-strong: rgba(250,250,250,0.2);
+    --action: #F97316;
+    --action-hover: #FB923C;
+    --action-text: #431407;
+    --accent-warm: #FACC15;
+    --accent-deep: #C2410C;
+    --done-bg: #FACC15;
+    --done-text: #422006;
+    --active-bg: #F97316;
+    --active-text: #431407;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.6);
+  }
+
+  /* === LAYOUT === */
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* === HEADER === */
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .brand h1 {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--text-primary);
+  }
+  .brand h1 em {
+    font-style: italic;
+    color: var(--accent-deep);
+  }
+  .brand .subtitle {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-tertiary);
+    margin-top: 6px;
+  }
+
+  /* Selector de tema */
+  .theme-picker {
+    display: flex;
+    gap: 6px;
+    background: var(--surface);
+    padding: 4px;
+    border-radius: 10px;
+    border: 0.5px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .theme-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+    padding: 0;
+  }
+  .theme-btn:hover { transform: scale(1.1); }
+  .theme-btn.active { border-color: var(--text-primary); }
+  .theme-btn[data-theme-name="bosque"] { background: linear-gradient(135deg, #F7F3E7, #4D7C0F); }
+  .theme-btn[data-theme-name="huerto"] { background: linear-gradient(135deg, #0F3B3A, #F97316); }
+  .theme-btn[data-theme-name="pizarra"] { background: linear-gradient(135deg, #18181B, #FACC15); }
+
+  /* === RESUMEN GENERAL === */
+  .summary {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  /* Anillo circular de progreso */
+  .progress-ring-wrapper {
+    position: relative;
+    width: 140px;
+    height: 140px;
+  }
+  .progress-ring { transform: rotate(-90deg); }
+  .progress-ring-bg {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 10;
+  }
+  .progress-ring-fill {
+    fill: none;
+    stroke: var(--action);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .progress-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .progress-percent {
+    font-family: 'Crimson Pro', serif;
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+  .progress-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+  }
+
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 20px;
+  }
+  .stat-item .stat-value {
+    font-family: 'Crimson Pro', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+  .stat-item .stat-label {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+  }
+  .stat-item .stat-value em {
+    font-style: normal;
+    color: var(--accent-deep);
+  }
+
+  /* === MÓDULOS === */
+  .modules-section {
+    margin-top: 40px;
+  }
+  .section-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .section-title .meta {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 400;
+  }
+  .section-divider {
+    height: 0.5px;
+    background: var(--border);
+    margin: 12px 0 24px;
+  }
+
+  .module-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .module-card:hover { box-shadow: var(--shadow-md); }
+
+  .module-header {
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .module-header:hover { background: var(--surface-2); }
+
+  .module-number {
+    font-family: 'Crimson Pro', serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent-deep);
+    line-height: 1;
+    width: 40px;
+    text-align: center;
+  }
+  .module-info { flex: 1; min-width: 0; }
+  .module-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .module-meta {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-top: 2px;
+  }
+  .module-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    min-width: 100px;
+  }
+  .module-progress-bar {
+    width: 100px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .module-progress-fill {
+    height: 100%;
+    background: var(--action);
+    border-radius: 3px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .module-progress-text {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+  }
+  .module-chevron {
+    color: var(--text-tertiary);
+    transition: transform 0.3s;
+    font-size: 14px;
+  }
+  .module-card.expanded .module-chevron { transform: rotate(90deg); }
+
+  .module-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .module-card.expanded .module-body { max-height: 9000px; }
+
+  .module-body-inner {
+    padding: 0 20px 20px;
+    border-top: 0.5px solid var(--border);
+    padding-top: 16px;
+  }
+
+  /* === SUB-MÓDULOS === */
+  .submodule {
+    margin-top: 18px;
+    padding-left: 4px;
+  }
+  .submodule:first-child { margin-top: 0; }
+  .submodule-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .submodule-title .submodule-tag {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    background: var(--surface-2);
+    color: var(--text-tertiary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* === TOPIC (item con checkbox) === */
+  .topic {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border: 0.5px solid transparent;
+  }
+  .topic:hover { background: var(--surface-2); }
+  .topic.checked { background: var(--surface-2); opacity: 0.65; }
+  .topic.checked .topic-text { text-decoration: line-through; }
+
+  .topic-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    background: var(--surface);
+  }
+  .topic.checked .topic-checkbox {
+    background: var(--action);
+    border-color: var(--action);
+  }
+  .topic-checkbox svg {
+    width: 12px;
+    height: 12px;
+    stroke: var(--action-text);
+    stroke-width: 3;
+    fill: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .topic.checked .topic-checkbox svg { opacity: 1; }
+
+  .topic-content { flex: 1; min-width: 0; }
+  .topic-text {
+    font-size: 14px;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+  .topic-resources {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .topic-resource {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 3px 8px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.15s;
+  }
+  .topic-resource:hover {
+    border-color: var(--action);
+    color: var(--action);
+  }
+  .topic-resource-icon {
+    font-size: 11px;
+    line-height: 1;
+  }
+
+  /* === PROYECTOS === */
+  .project-card {
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .project-icon {
+    font-size: 22px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .project-content { flex: 1; }
+  .project-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--text-primary);
+  }
+  .project-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .project-status {
+    display: inline-block;
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+    background: var(--active-bg);
+    color: var(--active-text);
+  }
+  .project-status.done { background: var(--done-bg); color: var(--done-text); }
+
+  /* === NOTAS === */
+  .notes-section {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 0.5px dashed var(--border);
+  }
+  .notes-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    margin-bottom: 8px;
+  }
+  .notes-textarea {
+    width: 100%;
+    background: transparent;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--text-primary);
+    resize: vertical;
+    min-height: 60px;
+    transition: border-color 0.15s;
+  }
+  .notes-textarea:focus {
+    outline: none;
+    border-color: var(--action);
+  }
+
+  /* === FOOTER CON ACCIONES === */
+  .footer-actions {
+    margin-top: 40px;
+    padding: 20px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-text {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-style: italic;
+  }
+  .footer-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 0.5px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn.primary {
+    background: var(--action);
+    color: var(--action-text);
+    border-color: var(--action);
+  }
+  .btn.primary:hover { background: var(--action-hover); border-color: var(--action-hover); }
+  .btn.danger:hover {
+    background: #FEE2E2;
+    color: #991B1B;
+    border-color: #991B1B;
+  }
+
+  /* === TOAST NOTIFICATION === */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--text-primary);
+    color: var(--bg-solid);
+    padding: 10px 18px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+    pointer-events: none;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 640px) {
+    body { padding: 16px 12px 60px; }
+    .summary {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      text-align: center;
+      padding: 20px;
+    }
+    .progress-ring-wrapper { margin: 0 auto; }
+    .summary-stats { text-align: left; }
+    .module-header {
+      padding: 14px 16px;
+      gap: 12px;
+    }
+    .module-number { font-size: 26px; width: 32px; }
+    .module-title { font-size: 16px; }
+    .module-progress { min-width: 70px; }
+    .module-progress-bar { width: 70px; }
+    .module-body-inner { padding: 16px; padding-top: 14px; }
+    .topic { padding: 8px 6px; }
+    .footer-actions { flex-direction: column; align-items: stretch; }
+    .footer-buttons { justify-content: stretch; }
+    .footer-buttons .btn { flex: 1; }
+  }
+
+  /* === ANIMACIONES === */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .module-card { animation: fadeInUp 0.4s ease backwards; }
+  .module-card:nth-child(1) { animation-delay: 0.05s; }
+  .module-card:nth-child(2) { animation-delay: 0.10s; }
+  .module-card:nth-child(3) { animation-delay: 0.15s; }
+  .module-card:nth-child(4) { animation-delay: 0.20s; }
+  .module-card:nth-child(5) { animation-delay: 0.25s; }
+
+  /* Easter egg: cita motivacional rotativa */
+  .motto {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    text-align: center;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body data-theme="bosque">
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>El camino <em>de Israel</em></h1>
+        <div class="subtitle">Roadmap personal · HTML · CSS · JS · Node</div>
+      </div>
+      <div class="theme-picker" role="group" aria-label="Selector de tema">
+        <button class="theme-btn active" data-theme-name="bosque" aria-label="Tema Bosque"></button>
+        <button class="theme-btn" data-theme-name="huerto" aria-label="Tema Huerto"></button>
+        <button class="theme-btn" data-theme-name="pizarra" aria-label="Tema Pizarra"></button>
+      </div>
+    </div>
+
+    <!-- Resumen general -->
+    <div class="summary">
+      <div class="progress-ring-wrapper">
+        <svg class="progress-ring" width="140" height="140" viewBox="0 0 140 140">
+          <circle class="progress-ring-bg" cx="70" cy="70" r="60"></circle>
+          <circle class="progress-ring-fill" cx="70" cy="70" r="60"
+                  stroke-dasharray="376.99" stroke-dashoffset="376.99" id="ringFill"></circle>
+        </svg>
+        <div class="progress-ring-center">
+          <div class="progress-percent" id="percentText">0%</div>
+          <div class="progress-label">Avance total</div>
+        </div>
+      </div>
+      <div class="summary-stats">
+        <div class="stat-item">
+          <div class="stat-value"><span id="topicsDone">0</span><em>/</em><span id="topicsTotal">0</span></div>
+          <div class="stat-label">Temas completados</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value"><span id="modulesDone">0</span><em>/</em>5</div>
+          <div class="stat-label">Módulos al 100%</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="streakDays">0</div>
+          <div class="stat-label">Días con avance</div>
+        </div>
+      </div>
+    </div>
+    <div class="motto" id="motto"></div>
+  </header>
+
+  <!-- MÓDULOS -->
+  <section class="modules-section">
+    <h2 class="section-title">Los cinco módulos<span class="meta">en orden · sin saltos</span></h2>
+    <div class="section-divider"></div>
+    <div id="modulesContainer"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-actions">
+    <div class="footer-text">Tu progreso se guarda automáticamente</div>
+    <div class="footer-buttons">
+      <button class="btn" id="exportBtn">Exportar JSON</button>
+      <button class="btn" id="importBtn">Importar JSON</button>
+      <input type="file" id="importInput" accept="application/json" style="display:none">
+      <button class="btn danger" id="resetBtn">Reiniciar</button>
+    </div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================
+   ROADMAP DATA
+   Estructura: módulos > sub-módulos > temas
+   Cada tema tiene id único para persistencia
+============================================ */
+const ROADMAP = [
+  {
+    id: 'm1',
+    number: 'I',
+    title: 'HTML semántico',
+    duration: '2-3 fines de semana',
+    goal: 'Escribir HTML5 moderno con estructura semántica y formularios accesibles.',
+    submodules: [
+      {
+        title: 'Estructura y semántica',
+        tag: '1A',
+        topics: [
+          { id: 't1-1', text: 'Anatomía de un documento HTML5 (DOCTYPE, head, body)', resources: [
+            { label: 'MDN', url: 'https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax' }
+          ]},
+          { id: 't1-2', text: 'Etiquetas semánticas: header, nav, main, section, article, aside, footer', resources: [
+            { label: 'MDN', url: 'https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata' }
+          ]},
+          { id: 't1-3', text: 'Encabezados h1-h6 y jerarquía correcta', resources: [
+            { label: 'MDN', url: 'https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs' }
+          ]},
+          { id: 't1-4', text: 'Listas, enlaces y atributos básicos', resources: [
+            { label: 'MDN', url: 'https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content/Lists' }
+          ]},
+          { id: 't1-5', text: 'Imágenes con alt y figure/figcaption', resources: [
+            { label: 'MDN', url: 'https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content/HTML_images' }
+          ]},
+        ]
+      },
+      {
+        title: 'Formularios y tablas',
+        tag: '1B',
+        topics: [
+          { id: 't1-6', text: 'Inputs: text, email, password, number, date, file, etc.', resources: [
+            { label: 'MDN', url: 'https://developer.mozilla.org/es/docs/Learn_web_development/Extensions/Forms' }
+          ]},
+          { id: 't1-7', text: 'Labels, fieldset y legend para accesibilidad' },
+          { id: 't1-8', text: 'Validación nativa: required, pattern, min/max, type' },
+          { id: 't1-9', text: 'Tablas accesibles: thead, tbody, tfoot, scope' },
+          { id: 't1-10', text: 'Meta tags: viewport, description, charset, OpenGraph básico' },
+        ]
+      },
+      {
+        title: 'Accesibilidad y validación',
+        tag: '1C',
+        topics: [
+          { id: 't1-11', text: 'Atributos aria básicos (aria-label, aria-hidden)' },
+          { id: 't1-12', text: 'Navegación por teclado y orden lógico de tabulación' },
+          { id: 't1-13', text: 'Validador W3C: cómo usarlo y leer errores', resources: [
+            { label: 'W3C', url: 'https://validator.w3.org/' }
+          ]},
+        ]
+      }
+    ],
+    project: { icon: '📄', title: 'Tu CV en HTML puro', desc: 'Una página HTML semántica con tu información profesional. SIN CSS. A propósito feo, para sentir la necesidad del siguiente módulo.' },
+    video: { label: 'MiduDev · Curso de HTML', url: 'https://www.youtube.com/results?search_query=midudev+curso+html' }
+  },
+  {
+    id: 'm2',
+    number: 'II',
+    title: 'CSS moderno',
+    duration: '5-6 fines de semana',
+    goal: 'Diseñar interfaces hermosas, responsive y con sistema de temas.',
+    submodules: [
+      {
+        title: 'Fundamentos',
+        tag: '2A',
+        topics: [
+          { id: 't2-1', text: 'Selectores: clase, id, descendientes, hijos directos, pseudo-clases', resources: [
+            { label: 'web.dev', url: 'https://web.dev/learn/css/selectors' }
+          ]},
+          { id: 't2-2', text: 'Modelo de caja: margin, padding, border, box-sizing', resources: [
+            { label: 'web.dev', url: 'https://web.dev/learn/css/box-model' }
+          ]},
+          { id: 't2-3', text: 'Display: block, inline, inline-block, none' },
+          { id: 't2-4', text: 'Colores: hex, rgb, hsl, opacity, currentColor' },
+          { id: 't2-5', text: 'Tipografía: font-family, size con rem/px/em, weight, line-height' },
+          { id: 't2-6', text: 'Especificidad y cascada (por qué tu CSS no se aplica)' },
+        ]
+      },
+      {
+        title: 'Flexbox',
+        tag: '2B',
+        topics: [
+          { id: 't2-7', text: 'Conceptos: contenedor flex, ítems, ejes principal/transversal' },
+          { id: 't2-8', text: 'justify-content, align-items, gap', resources: [
+            { label: 'Game', url: 'https://flexboxfroggy.com/#es' }
+          ]},
+          { id: 't2-9', text: 'flex-grow, flex-shrink, flex-basis' },
+          { id: 't2-10', text: 'Práctica: replicar 3 layouts con solo Flexbox' },
+        ]
+      },
+      {
+        title: 'CSS Grid',
+        tag: '2C',
+        topics: [
+          { id: 't2-11', text: 'Conceptos: grid-template-columns, grid-template-rows' },
+          { id: 't2-12', text: 'fr, repeat(), minmax(), auto-fit/auto-fill', resources: [
+            { label: 'Game', url: 'https://cssgridgarden.com/#es' }
+          ]},
+          { id: 't2-13', text: 'grid-area y nombrar zonas (template-areas)' },
+          { id: 't2-14', text: 'Práctica: layout completo de un dashboard con Grid' },
+        ]
+      },
+      {
+        title: 'Responsive y mobile-first',
+        tag: '2D',
+        topics: [
+          { id: 't2-15', text: 'Media queries: min-width vs max-width, mobile-first', resources: [
+            { label: 'web.dev', url: 'https://web.dev/learn/design' }
+          ]},
+          { id: 't2-16', text: 'Unidades responsive: %, vw, vh, rem, clamp()' },
+          { id: 't2-17', text: 'Imágenes responsive: srcset, picture' },
+          { id: 't2-18', text: 'Breakpoints comunes y cómo decidirlos' },
+        ]
+      },
+      {
+        title: 'CSS moderno y refinado',
+        tag: '2E',
+        topics: [
+          { id: 't2-19', text: 'Variables CSS (custom properties) y temas con [data-theme]' },
+          { id: 't2-20', text: 'transition y :hover/:focus' },
+          { id: 't2-21', text: '@keyframes y animaciones' },
+          { id: 't2-22', text: 'box-shadow artísticas, border-radius creativos, gradientes' },
+          { id: 't2-23', text: 'prefers-color-scheme y prefers-reduced-motion' },
+        ]
+      }
+    ],
+    project: { icon: '🎨', title: 'CV hermoso y responsive online', desc: 'Tomá el CV del Módulo 1 y dejalo precioso. Mobile-first, con uno de los temas (Bosque/Huerto/Pizarra). Lo subís a Netlify gratis.' },
+    video: { label: 'Bluuweb · CSS moderno', url: 'https://www.youtube.com/results?search_query=bluuweb+css+moderno' }
+  },
+  {
+    id: 'm3',
+    number: 'III',
+    title: 'JavaScript moderno',
+    duration: '8-10 fines de semana',
+    goal: 'Dominar JS ES6+ para frontend: sintaxis, DOM, asincronía, módulos.',
+    submodules: [
+      {
+        title: 'Sintaxis moderna (desaprender Apps Script)',
+        tag: '3A',
+        topics: [
+          { id: 't3-1', text: 'let / const vs var (y por qué nunca más usar var)', resources: [
+            { label: 'JS.info', url: 'https://es.javascript.info/variables' }
+          ]},
+          { id: 't3-2', text: 'Arrow functions vs function declaration' },
+          { id: 't3-3', text: 'Template literals (`hola ${nombre}`)' },
+          { id: 't3-4', text: 'Destructuring de objetos y arrays' },
+          { id: 't3-5', text: 'Spread (...) y rest parameters' },
+          { id: 't3-6', text: 'Default parameters y optional chaining (?.)' },
+        ]
+      },
+      {
+        title: 'Arrays y objetos a fondo',
+        tag: '3B',
+        topics: [
+          { id: 't3-7', text: '.map(), .filter(), .reduce() - los tres mosqueteros', resources: [
+            { label: 'JS.info', url: 'https://es.javascript.info/array-methods' }
+          ]},
+          { id: 't3-8', text: '.find(), .some(), .every(), .includes()' },
+          { id: 't3-9', text: 'Object.keys, Object.values, Object.entries' },
+          { id: 't3-10', text: 'Iteradores: for...of vs for...in' },
+        ]
+      },
+      {
+        title: 'DOM - manipular la página',
+        tag: '3C',
+        topics: [
+          { id: 't3-11', text: 'querySelector y querySelectorAll', resources: [
+            { label: 'JS.info', url: 'https://es.javascript.info/searching-elements-dom' }
+          ]},
+          { id: 't3-12', text: 'addEventListener: click, input, submit, etc.' },
+          { id: 't3-13', text: 'textContent vs innerHTML (y cuándo NO usar el segundo)' },
+          { id: 't3-14', text: 'createElement y appendChild (crear dinámicamente)' },
+          { id: 't3-15', text: 'classList: add, remove, toggle, contains' },
+          { id: 't3-16', text: 'Delegación de eventos (un listener para muchos elementos)' },
+        ]
+      },
+      {
+        title: 'Asincronía moderna',
+        tag: '3D',
+        topics: [
+          { id: 't3-17', text: 'Callbacks: qué eran y por qué ya no se usan', resources: [
+            { label: 'JS.info', url: 'https://es.javascript.info/async' }
+          ]},
+          { id: 't3-18', text: 'Promises desde cero: pending/fulfilled/rejected' },
+          { id: 't3-19', text: 'async / await (la sintaxis moderna)' },
+          { id: 't3-20', text: 'try / catch / finally para errores' },
+          { id: 't3-21', text: 'fetch() para llamar APIs externas' },
+          { id: 't3-22', text: 'Promise.all() y Promise.allSettled()' },
+        ]
+      },
+      {
+        title: 'Almacenamiento web',
+        tag: '3E',
+        topics: [
+          { id: 't3-23', text: 'localStorage (reemplaza tu PropertiesService)' },
+          { id: 't3-24', text: 'sessionStorage' },
+          { id: 't3-25', text: 'JSON.parse y JSON.stringify para guardar objetos' },
+          { id: 't3-26', text: 'Cookies: cuándo se usan y cuándo no' },
+        ]
+      },
+      {
+        title: 'Módulos ES6',
+        tag: '3F',
+        topics: [
+          { id: 't3-27', text: 'export named vs export default' },
+          { id: 't3-28', text: 'import: destructuring imports' },
+          { id: 't3-29', text: 'Organizar código en archivos separados' },
+        ]
+      }
+    ],
+    project: { icon: '💰', title: 'Tracker de gastos frontend completo', desc: 'Reescribís tu tracker de Apps Script como app HTML+CSS+JS pura. Datos en localStorage. Temas Bosque/Huerto/Pizarra. Lo usás vos cada día.' },
+    video: { label: 'Carlos Azaustre · JS moderno', url: 'https://www.youtube.com/results?search_query=carlos+azaustre+javascript+moderno' }
+  },
+  {
+    id: 'm4',
+    number: 'IV',
+    title: 'Git, terminal y herramientas',
+    duration: '2 fines de semana',
+    goal: 'Versionar tu código profesionalmente y manejarte cómodo en terminal.',
+    submodules: [
+      {
+        title: 'Git fundamental',
+        tag: '4A',
+        topics: [
+          { id: 't4-1', text: 'Conceptos: repositorio, commit, working tree, staging area', resources: [
+            { label: 'Pro Git', url: 'https://git-scm.com/book/es/v2' }
+          ]},
+          { id: 't4-2', text: 'Comandos diarios: init, add, commit, status, log, diff' },
+          { id: 't4-3', text: 'Branches: branch, checkout/switch, merge' },
+          { id: 't4-4', text: 'Trabajar con remotes: push, pull, fetch' },
+          { id: 't4-5', text: '.gitignore: qué NUNCA subir (node_modules, .env, secrets)' },
+        ]
+      },
+      {
+        title: 'GitHub',
+        tag: '4B',
+        topics: [
+          { id: 't4-6', text: 'Crear cuenta y configurar SSH keys' },
+          { id: 't4-7', text: 'Subir un proyecto local a GitHub' },
+          { id: 't4-8', text: 'README.md: cómo escribir uno decente' },
+          { id: 't4-9', text: 'GitHub Pages: publicar HTML gratis con tu dominio' },
+        ]
+      },
+      {
+        title: 'Terminal y VS Code',
+        tag: '4C',
+        topics: [
+          { id: 't4-10', text: 'Comandos básicos de bash: cd, ls, pwd, mkdir, rm, mv, cp' },
+          { id: 't4-11', text: 'Atajos esenciales de VS Code (Ctrl+P, Ctrl+Shift+P)' },
+          { id: 't4-12', text: 'Extensiones imprescindibles: Prettier, ESLint, Live Server' },
+        ]
+      }
+    ],
+    project: { icon: '🐙', title: 'Tu portafolio en GitHub Pages', desc: 'Subís TODOS los proyectos anteriores a GitHub, cada uno en su repo, con README. Tu CV hermoso se publica en GitHub Pages con dominio propio.' },
+    video: { label: 'Fazt · Git y GitHub', url: 'https://www.youtube.com/results?search_query=fazt+git+github+curso' }
+  },
+  {
+    id: 'm5',
+    number: 'V',
+    title: 'Introducción a Node.js',
+    duration: '4-6 fines de semana',
+    goal: 'Construir tu primera API backend funcional. Listo para el roadmap del VPS.',
+    submodules: [
+      {
+        title: 'Node básico',
+        tag: '5A',
+        topics: [
+          { id: 't5-1', text: 'Qué es Node y diferencias con JS del navegador', resources: [
+            { label: 'Node.js', url: 'https://nodejs.org/es/learn' }
+          ]},
+          { id: 't5-2', text: 'npm init, package.json, scripts' },
+          { id: 't5-3', text: 'Módulos built-in: fs, path, http, url' },
+          { id: 't5-4', text: 'Crear un servidor HTTP sin frameworks (para entender qué hay debajo)' },
+          { id: 't5-5', text: 'CommonJS (require) vs ES Modules (import) en Node' },
+        ]
+      },
+      {
+        title: 'Fastify framework',
+        tag: '5B',
+        topics: [
+          { id: 't5-6', text: 'Instalación y "Hola mundo" en Fastify', resources: [
+            { label: 'Docs', url: 'https://fastify.dev/docs/latest/Guides/Getting-Started/' }
+          ]},
+          { id: 't5-7', text: 'Routing: GET, POST, PUT, DELETE' },
+          { id: 't5-8', text: 'Request y reply: params, query, body, headers' },
+          { id: 't5-9', text: 'Validación con schemas' },
+          { id: 't5-10', text: 'CORS, middleware y plugins básicos' },
+        ]
+      },
+      {
+        title: 'Tu primera API real',
+        tag: '5C',
+        topics: [
+          { id: 't5-11', text: 'Diseñar endpoints RESTful (sustantivos en plural, verbos HTTP correctos)' },
+          { id: 't5-12', text: 'Guardar datos en archivos JSON (preámbulo a BD)' },
+          { id: 't5-13', text: 'Manejo de errores y códigos HTTP correctos' },
+          { id: 't5-14', text: 'Variables de entorno con dotenv' },
+          { id: 't5-15', text: 'Conectar tu frontend (uno de los proyectos previos) al backend' },
+        ]
+      }
+    ],
+    project: { icon: '🚀', title: 'API de notas + frontend conectado', desc: 'CRUD completo de notas: backend en Fastify, almacenamiento en JSON, frontend conectado por fetch. Después de esto estás listo para el VPS.' },
+    video: { label: 'Midu · Node.js desde cero', url: 'https://www.youtube.com/results?search_query=midudev+nodejs+desde+cero' }
+  }
+];
+
+const MOTTOS = [
+  'Una cosa nueva por sesión. Sin saltos.',
+  'El struggle es donde se forma el aprendizaje.',
+  'Cero comparaciones con devs de TikTok.',
+  '30 minutos hoy le ganan a 3 horas la próxima semana.',
+  'Documentá tus decisiones, no tu código.',
+  'El tiempo va a pasar igual. La pregunta es qué vas a saber al final.',
+  'Antes de googlear: 20 minutos de struggle.',
+];
+
+/* ============================================
+   ESTADO Y PERSISTENCIA
+============================================ */
+const STORAGE_KEY = 'roadmap_israel_v1';
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { topics: {}, notes: {}, theme: 'bosque', expanded: ['m1'], visitDays: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      topics: parsed.topics || {},
+      notes: parsed.notes || {},
+      theme: parsed.theme || 'bosque',
+      expanded: parsed.expanded || ['m1'],
+      visitDays: parsed.visitDays || []
+    };
+  } catch (e) {
+    return { topics: {}, notes: {}, theme: 'bosque', expanded: ['m1'], visitDays: [] };
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    showToast('Error al guardar');
+  }
+}
+
+let state = loadState();
+
+// Registrar visita de hoy
+const today = new Date().toISOString().slice(0, 10);
+if (!state.visitDays.includes(today)) {
+  state.visitDays.push(today);
+  saveState();
+}
+
+/* ============================================
+   RENDER
+============================================ */
+function renderModules() {
+  const container = document.getElementById('modulesContainer');
+  container.innerHTML = ROADMAP.map(module => renderModule(module)).join('');
+  attachModuleListeners();
+}
+
+function renderModule(module) {
+  const { done, total } = countModule(module);
+  const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+  const expanded = state.expanded.includes(module.id);
+
+  return `
+    <div class="module-card ${expanded ? 'expanded' : ''}" data-module-id="${module.id}">
+      <div class="module-header">
+        <div class="module-number">${module.number}</div>
+        <div class="module-info">
+          <div class="module-title">${module.title}</div>
+          <div class="module-meta">${module.duration} · ${module.goal}</div>
+        </div>
+        <div class="module-progress">
+          <div class="module-progress-bar">
+            <div class="module-progress-fill" style="width: ${percent}%"></div>
+          </div>
+          <div class="module-progress-text">${done}/${total} · ${percent}%</div>
+        </div>
+        <div class="module-chevron">›</div>
+      </div>
+      <div class="module-body">
+        <div class="module-body-inner">
+          ${module.submodules.map(sub => renderSubmodule(sub)).join('')}
+          <div class="project-card">
+            <div class="project-icon">${module.project.icon}</div>
+            <div class="project-content">
+              <div class="project-title">Proyecto final · ${module.project.title}</div>
+              <div class="project-desc">${module.project.desc}</div>
+              <div class="project-status ${percent === 100 ? 'done' : ''}">${percent === 100 ? '✓ desbloqueado' : 'pendiente'}</div>
+            </div>
+          </div>
+          ${module.video ? `
+            <div style="margin-top: 12px;">
+              <a href="${module.video.url}" target="_blank" class="topic-resource" style="font-size: 11px;">
+                <span class="topic-resource-icon">▶</span> Video complementario: ${module.video.label}
+              </a>
+            </div>
+          ` : ''}
+          <div class="notes-section">
+            <div class="notes-label">Tus notas del módulo</div>
+            <textarea class="notes-textarea" data-module-notes="${module.id}"
+                      placeholder="Anotá dudas, descubrimientos, frases clave, lo que aprendiste...">${state.notes[module.id] || ''}</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSubmodule(sub) {
+  return `
+    <div class="submodule">
+      <div class="submodule-title">
+        ${sub.title}
+        <span class="submodule-tag">${sub.tag}</span>
+      </div>
+      ${sub.topics.map(topic => renderTopic(topic)).join('')}
+    </div>
+  `;
+}
+
+function renderTopic(topic) {
+  const checked = state.topics[topic.id] === true;
+  return `
+    <div class="topic ${checked ? 'checked' : ''}" data-topic-id="${topic.id}">
+      <div class="topic-checkbox">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <div class="topic-content">
+        <div class="topic-text">${topic.text}</div>
+        ${topic.resources && topic.resources.length ? `
+          <div class="topic-resources">
+            ${topic.resources.map(r => `
+              <a href="${r.url}" target="_blank" class="topic-resource" onclick="event.stopPropagation()">
+                <span class="topic-resource-icon">↗</span>${r.label}
+              </a>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================
+   CÁLCULOS DE PROGRESO
+============================================ */
+function countModule(module) {
+  let done = 0, total = 0;
+  module.submodules.forEach(sub => {
+    sub.topics.forEach(topic => {
+      total++;
+      if (state.topics[topic.id]) done++;
+    });
+  });
+  return { done, total };
+}
+
+function countTotal() {
+  let done = 0, total = 0, modulesDone = 0;
+  ROADMAP.forEach(module => {
+    const m = countModule(module);
+    done += m.done;
+    total += m.total;
+    if (m.done === m.total && m.total > 0) modulesDone++;
+  });
+  return { done, total, modulesDone };
+}
+
+function updateSummary() {
+  const { done, total, modulesDone } = countTotal();
+  const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('topicsDone').textContent = done;
+  document.getElementById('topicsTotal').textContent = total;
+  document.getElementById('modulesDone').textContent = modulesDone;
+  document.getElementById('percentText').textContent = percent + '%';
+  document.getElementById('streakDays').textContent = state.visitDays.length;
+
+  const ring = document.getElementById('ringFill');
+  const circumference = 2 * Math.PI * 60;
+  const offset = circumference - (percent / 100) * circumference;
+  ring.style.strokeDashoffset = offset;
+}
+
+function updateModuleProgress(moduleId) {
+  const module = ROADMAP.find(m => m.id === moduleId);
+  if (!module) return;
+  const { done, total } = countModule(module);
+  const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  const card = document.querySelector(`[data-module-id="${moduleId}"]`);
+  if (card) {
+    card.querySelector('.module-progress-fill').style.width = percent + '%';
+    card.querySelector('.module-progress-text').textContent = `${done}/${total} · ${percent}%`;
+    const statusEl = card.querySelector('.project-status');
+    if (statusEl) {
+      if (percent === 100) {
+        statusEl.classList.add('done');
+        statusEl.textContent = '✓ desbloqueado';
+      } else {
+        statusEl.classList.remove('done');
+        statusEl.textContent = 'pendiente';
+      }
+    }
+  }
+}
+
+/* ============================================
+   EVENT LISTENERS
+============================================ */
+function attachModuleListeners() {
+  // Toggle expand
+  document.querySelectorAll('.module-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const card = header.closest('.module-card');
+      const id = card.dataset.moduleId;
+      card.classList.toggle('expanded');
+      if (card.classList.contains('expanded')) {
+        if (!state.expanded.includes(id)) state.expanded.push(id);
+      } else {
+        state.expanded = state.expanded.filter(x => x !== id);
+      }
+      saveState();
+    });
+  });
+
+  // Toggle topic
+  document.querySelectorAll('.topic').forEach(topic => {
+    topic.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const id = topic.dataset.topicId;
+      const wasChecked = state.topics[id];
+      state.topics[id] = !wasChecked;
+      topic.classList.toggle('checked');
+      saveState();
+      updateSummary();
+      const moduleId = topic.closest('.module-card').dataset.moduleId;
+      updateModuleProgress(moduleId);
+      if (!wasChecked) celebrateIfMilestone();
+    });
+  });
+
+  // Notas
+  document.querySelectorAll('[data-module-notes]').forEach(textarea => {
+    textarea.addEventListener('click', e => e.stopPropagation());
+    textarea.addEventListener('input', () => {
+      const id = textarea.dataset.moduleNotes;
+      state.notes[id] = textarea.value;
+      saveState();
+    });
+  });
+}
+
+function celebrateIfMilestone() {
+  const { done, total } = countTotal();
+  const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+  const milestones = { 10: '¡10%! Has comenzado.', 25: '¡Un cuarto del camino!', 50: '¡A la mitad! Imparable.', 75: '¡75%! Casi listo para el VPS.', 100: '🎉 ¡Roadmap completo! Tiempo del VPS.' };
+  if (milestones[percent]) showToast(milestones[percent]);
+}
+
+/* ============================================
+   THEMING
+============================================ */
+function setTheme(name) {
+  document.body.dataset.theme = name;
+  state.theme = name;
+  saveState();
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.themeName === name);
+  });
+}
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => setTheme(btn.dataset.themeName));
+});
+
+/* ============================================
+   TOAST
+============================================ */
+let toastTimeout;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ============================================
+   EXPORT / IMPORT / RESET
+============================================ */
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `roadmap-israel-${today}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Progreso exportado');
+});
+
+document.getElementById('importBtn').addEventListener('click', () => {
+  document.getElementById('importInput').click();
+});
+
+document.getElementById('importInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      if (typeof imported !== 'object') throw new Error('Formato inválido');
+      state = {
+        topics: imported.topics || {},
+        notes: imported.notes || {},
+        theme: imported.theme || 'bosque',
+        expanded: imported.expanded || ['m1'],
+        visitDays: imported.visitDays || []
+      };
+      saveState();
+      setTheme(state.theme);
+      renderModules();
+      updateSummary();
+      showToast('Progreso importado correctamente');
+    } catch (err) {
+      showToast('Archivo inválido');
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('¿Seguro que querés borrar todo tu progreso? Esto no se puede deshacer.')) return;
+  if (!confirm('Última oportunidad. ¿Confirmás el reset completo?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = { topics: {}, notes: {}, theme: 'bosque', expanded: ['m1'], visitDays: [today] };
+  saveState();
+  setTheme('bosque');
+  renderModules();
+  updateSummary();
+  showToast('Roadmap reiniciado');
+});
+
+/* ============================================
+   INIT
+============================================ */
+setTheme(state.theme);
+renderModules();
+updateSummary();
+document.getElementById('motto').textContent = MOTTOS[Math.floor(Math.random() * MOTTOS.length)];
+
+</script>
+</body>
+</html>
